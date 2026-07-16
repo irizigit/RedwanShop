@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RedwanShop — Boutique en ligne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+/* ============ Reset & Tokens ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f3eee5;
+  --text: #1a1612;
+  --text-soft: #5c554d;
+  --text-faint: #8a8278;
+  --accent: #b8412e;
+  --accent-hover: #9c3525;
+  --star: #c8902e;
+  --border: rgba(26, 22, 18, 0.09);
+  --shadow: 0 4px 24px rgba(26, 22, 18, 0.06);
+  --shadow-hover: 0 18px 44px rgba(26, 22, 18, 0.13);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --header-h: 4.5rem;
+  --cat-h: 3.5rem;
+}
+
+[data-theme="dark"] {
+  --bg: #14110d;
+  --surface: #1f1a14;
+  --surface-2: #28221b;
+  --text: #f5f0e8;
+  --text-soft: #b8ad9f;
+  --text-faint: #7d7468;
+  --accent: #d4664e;
+  --accent-hover: #e07a5f;
+  --star: #e0a847;
+  --border: rgba(245, 240, 232, 0.09);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.65);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 400ms var(--ease), color 400ms var(--ease);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+input { font-family: inherit; }
+
+/* Theme transition baseline for elements without their own transition shorthand */
+* {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 400ms;
+  transition-timing-function: var(--ease);
+}
+
+/* ============ Typography ============ */
+h1, h2, h3, .serif {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* ============ Header ============ */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+}
+.header-inner {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.logo {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+.logo .accent { color: var(--accent); font-style: italic; }
+.logo .est {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--text-faint);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-left: 0.7rem;
+  font-style: normal;
+}
+
+.search {
+  flex: 1;
+  max-width: 380px;
+  position: relative;
+}
+.search input {
+  width: 100%;
+  height: 2.5rem;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0 1rem 0 2.6rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 200ms, background-color 400ms var(--ease), color 400ms var(--ease);
+}
+.search input::placeholder { color: var(--text-faint); }
+.search input:focus { border-color: var(--accent); }
+.search svg {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+
+.icon-btn {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text);
+  position: relative;
+  transition: background-color 200ms;
+}
+.icon-btn:hover { background: var(--surface-2); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+.cart-count {
+  position: absolute;
+  top: 4px; right: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 500;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 300ms var(--ease), transform 300ms var(--ease);
+}
+.cart-count.visible { opacity: 1; transform: scale(1); }
+.cart-count.pulse { animation: pulse 420ms var(--ease); }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+}
+
+/* ============ Categories Nav ============ */
+.cat-nav {
+  position: fixed;
+  top: var(--header-h);
+  left: 0; right: 0;
+  height: var(--cat-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 99;
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+}
+.cat-nav-inner {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cat-nav-inner::-webkit-scrollbar { display: none; }
+
+.cat-btn {
+  white-space: nowrap;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--text-soft);
+  border-radius: 999px;
+  transition: background-color 200ms, color 200ms;
+}
+.cat-btn:hover { color: var(--text); background: var(--surface-2); }
+.cat-btn.active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ============ Hero ============ */
+.hero {
+  padding: calc(var(--header-h) + var(--cat-h) + 5rem) 2rem 5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero p {
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 1.02rem;
+  color: var(--text-soft);
+  line-height: 1.75;
+  font-weight: 300;
+}
+.hero-line {
+  width: 1px;
+  height: 3rem;
+  background: var(--border);
+  margin: 2.5rem auto 0;
+}
+
+/* ============ Products Section ============ */
+.products-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 400ms var(--ease);
+}
+.section-title h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+.section-title .count {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: transform 600ms var(--ease), box-shadow 500ms var(--ease), border-color 400ms var(--ease), background-color 400ms var(--ease);
+}
+.product-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+}
+
+.product-image {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--surface-2);
+  position: relative;
+  transition: background-color 400ms var(--ease);
+}
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+.product-card:hover .product-image img { transform: scale(1.06); }
+
+.product-cat-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background-color 400ms var(--ease), color 400ms var(--ease);
+}
+
+.product-info {
+  padding: 1.25rem 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.product-name {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.32;
+  min-height: 2.65em;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+.stars { display: inline-flex; gap: 1px; color: var(--star); }
+.stars svg { width: 14px; height: 14px; }
+.stars .empty { color: var(--border); }
+
+.product-bottom {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.product-price {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+.product-price small {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  color: var(--text-faint);
+  margin-left: 0.25rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.add-btn {
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+  white-space: nowrap;
+}
+.add-btn:hover { background: var(--accent); color: #fff; transform: scale(1.04); }
+.add-btn:active { transform: scale(0.97); }
+.add-btn svg { width: 13px; height: 13px; }
+
+/* ============ Cart Drawer ============ */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease);
+}
+.cart-overlay.open { opacity: 1; pointer-events: auto; }
+
+.cart-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 440px;
+  max-width: 92vw;
+  background: var(--bg);
+  z-index: 201;
+  transform: translateX(100%);
+  transition: transform 500ms var(--ease), background-color 400ms var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+.cart-drawer.open { transform: translateX(0); }
+
+.cart-header {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 400ms var(--ease);
+}
+.cart-header h3 { font-size: 1.5rem; }
+.cart-header .sub { font-size: 0.75rem; color: var(--text-faint); letter-spacing: 0.15em; text-transform: uppercase; display: block; margin-top: 0.2rem; }
+.cart-close {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 200ms;
+}
+.cart-close:hover { background: var(--surface-2); }
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-faint);
+}
+.cart-empty svg { width: 56px; height: 56px; margin: 0 auto 1.25rem; opacity: 0.35; }
+.cart-empty p { font-size: 0.95rem; }
+.cart-empty .hint { font-size: 0.78rem; margin-top: 0.4rem; color: var(--text-faint); opacity: 0.7; }
+
+.cart-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 400ms var(--ease);
+}
+.cart-item:last-child { border-bottom: none; }
+.cart-item-img {
+  width: 76px;
+  height: 76px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface-2);
+  flex-shrink: 0;
+  transition: background-color 400ms var(--ease);
+}
+.cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item-info { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.cart-item-name {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.cart-item-price { font-family: 'EB Garamond', serif; font-size: 1rem; color: var(--accent); font-weight: 500; }
+.cart-item-controls { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
+.qty-btn {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--text);
+  transition: border-color 200ms, color 200ms, background-color 200ms;
+}
+.qty-btn:hover { border-color: var(--accent); color: var(--accent); }
+.qty-display { min-width: 1.5rem; text-align: center; font-size: 0.85rem; font-weight: 400; }
+.cart-item-remove {
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 200ms;
+}
+.cart-item-remove:hover { color: var(--accent); }
+
+.cart-footer {
+  padding: 1.5rem 1.75rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+}
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+}
+.cart-row .label { color: var(--text-soft); }
+.cart-row .val { color: var(--text); }
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0.8rem 0 1.25rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  transition: border-color 400ms var(--ease);
+}
+.cart-total-label {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.cart-total-value {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+.cart-total-value small {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  margin-left: 0.3rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+.checkout-btn {
+  width: 100%;
+  background: var(--text);
+  color: var(--bg);
+  padding: 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), opacity 300ms;
+}
+.checkout-btn:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.checkout-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ============ Toast ============ */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  z-index: 300;
+  opacity: 0;
+  transition: opacity 400ms var(--ease), transform 400ms var(--ease), background-color 400ms var(--ease), color 400ms var(--ease);
+  box-shadow: var(--shadow-hover);
+  max-width: 90vw;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast svg { width: 16px; height: 16px; color: #6ad48f; flex-shrink: 0; }
+.toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ============ Footer ============ */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 4.5rem 2rem 2rem;
+  background: var(--surface);
+  transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+}
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand h3 { font-size: 1.7rem; margin-bottom: 1rem; }
+.footer-brand h3 .accent { color: var(--accent); font-style: italic; }
+.footer-brand p { color: var(--text-soft); font-size: 0.9rem; max-width: 360px; line-height: 1.7; }
+.footer-brand .social { display: flex; gap: 0.6rem; margin-top: 1.5rem; }
+.footer-brand .social a {
+  width: 2.2rem; height: 2.2rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-soft);
+  transition: border-color 200ms, color 200ms;
+}
+.footer-brand .social a:hover { border-color: var(--accent); color: var(--accent); }
+.footer-brand .social svg { width: 16px; height: 16px; }
+
+.footer-col h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.25rem;
+  font-weight: 500;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.footer-col a { font-size: 0.88rem; color: var(--text-soft); transition: color 200ms; }
+.footer-col a:hover { color: var(--accent); }
+
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  transition: border-color 400ms var(--ease);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 920px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  .header-inner { padding: 0 1rem; gap: 0.75rem; }
+  .search { display: none; }
+  .logo .est { display: none; }
+  .cat-nav-inner { padding: 0 1rem; }
+  .hero { padding: calc(var(--header-h) + var(--cat-h) + 3.5rem) 1.5rem 3.5rem; }
+  .products-section { padding: 0 1rem 4rem; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .product-info { padding: 0.85rem 0.85rem 1rem; gap: 0.4rem; }
+  .product-name { font-size: 0.95rem; min-height: 2.5em; }
+  .product-price { font-size: 1.05rem; }
+  .product-price small { font-size: 0.58rem; }
+  .add-btn { padding: 0.45rem 0.7rem; font-size: 0.65rem; gap: 0.25rem; }
+  .add-btn svg { width: 11px; height: 11px; }
+  .add-btn span { display: none; }
+  .product-cat-tag { font-size: 0.55rem; padding: 0.22rem 0.55rem; }
+  .section-title { flex-direction: column; align-items: flex-start; gap: 0.4rem; margin-bottom: 2rem; }
+  .footer { padding: 3rem 1.5rem 1.5rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.3rem; }
+  .hero p { font-size: 0.95rem; }
+}
+
+/* ============ Scrollbar ============ */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+
+/* ============ Reduced Motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .product-card { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">Redwan<span class="accent">Shop</span><span class="est">Est. 2024</span></a>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Rechercher un produit, une marque…" aria-label="Recherche">
+    </div>
+    <div class="actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Basculer le mode sombre" title="Mode sombre / clair">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Ouvrir le panier" title="Panier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Categories Nav ============ -->
+<nav class="cat-nav" aria-label="Catégories de produits">
+  <div class="cat-nav-inner" id="catNav">
+    <button class="cat-btn active" data-cat="all">Tous</button>
+    <button class="cat-btn" data-cat="Télévisions">Télévisions</button>
+    <button class="cat-btn" data-cat="Baskets">Baskets</button>
+    <button class="cat-btn" data-cat="Téléphones">Téléphones</button>
+    <button class="cat-btn" data-cat="Machines à laver">Machines à laver</button>
+    <button class="cat-btn" data-cat="Chaussures">Chaussures</button>
+    <button class="cat-btn" data-cat="Accessoires de téléphones">Accessoires</button>
+  </div>
+</nav>
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="hero-eyebrow">Boutique en ligne · Maroc</div>
+  <h1>L'art du <em>choix</em>,<br>la rigueur du <em>prix</em>.</h1>
+  <p>Une sélection rigoureuse de téléviseurs, téléphones, baskets et équipements maison — livrés partout au Maroc, payés en dirhams. Trente produits, six catégories, une seule adresse.</p>
+  <div class="hero-line"></div>
+</section>
+
+<!-- ============ Products ============ -->
+<section class="products-section" id="products">
+  <div class="section-title">
+    <h2 id="catTitle">Tous les produits</h2>
+    <span class="count" id="productCount">30 articles</span>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3 class="serif">Redwan<span class="accent">Shop</span></h3>
+      <p>La boutique en ligne qui réunit technologie, mode et équipement maison — pensée pour les acheteurs marocains exigeants. Paiement à la livraison disponible dans tout le Royaume.</p>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="#">Nouveautés</a></li>
+        <li><a href="#">Best-sellers</a></li>
+        <li><a href="#">Promotions</a></li>
+        <li><a href="#">Cartes cadeaux</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Aide</h4>
+      <ul>
+        <li><a href="#">Livraison</a></li>
+        <li><a href="#">Retours & échanges</a></li>
+        <li><a href="#">Suivi de commande</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Casablanca, Maroc</a></li>
+        <li><a href="#">+212 5 22 00 00 00</a></li>
+        <li><a href="#">contact@redwanshop.ma</a></li>
+        <li><a href="#">Lun–Sam · 9h–19h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 RedwanShop. Tous droits réservés.</span>
+    <span>Paiement en MAD · Livraison 24–72h · Paiement à la livraison</span>
+  </div>
+</footer>
+
+<!-- ============ Cart Drawer ============ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+  <div class="cart-header">
+    <div>
+      <h3 class="serif">Votre panier</h3>
+      <span class="sub" id="cartHeaderCount">0 article</span>
+    </div>
+    <button class="cart-close" id="cartClose" aria-label="Fermer le panier">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-row">
+      <span class="label">Sous-total</span>
+      <span class="val" id="cartSubtotal">0 MAD</span>
+    </div>
+    <div class="cart-row">
+      <span class="label">Livraison</span>
+      <span class="val">Offerte</span>
+    </div>
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-value" id="cartTotal">0<small>MAD</small></span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Passer la commande</button>
+  </div>
+</aside>
+
+<!-- ============ Toast ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastMsg">Produit ajouté au panier</span>
+</div>
+
+<script>
+// ============ Products Data ============
+const products = [
+  // ---- Télévisions ----
+  { id: 1,  name: 'Samsung Smart TV 55" 4K UHD', category: 'Télévisions', price: 4299, rating: 5, image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 2,  name: 'LG OLED evo 65" AI ThinQ',     category: 'Télévisions', price: 8999, rating: 5, image: 'https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 3,  name: 'Sony Bravia 50" Full HD',      category: 'Télévisions', price: 3499, rating: 4, image: 'https://images.unsplash.com/photo-1601944179066-29786cb9d32a?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 4,  name: 'TCL Android TV 43" HDR10+',    category: 'Télévisions', price: 2199, rating: 4, image: 'https://images.unsplash.com/photo-1574691250077-03a929faece5?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 5,  name: 'Hisense QLED 55" Premium',     category: 'Télévisions', price: 3799, rating: 4, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeiuEbolWEcRroTMEHI0LzhM5f7rBbEkTqH5uezKH7kg&s' },
+
+  // ---- Baskets ----
+  { id: 6,  name: 'Nike Air Max 270 Rouge',       category: 'Baskets', price: 899,  rating: 5, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 7,  name: 'Adidas Ultraboost 22 Blanc',   category: 'Baskets', price: 1299, rating: 5, image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 8,  name: 'Puma RS-X Tracks',             category: 'Baskets', price: 699,  rating: 4, image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 9,  name: 'Reebok Classic Leather',       category: 'Baskets', price: 549,  rating: 4, image: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 10, name: 'New Balance 574 Sport',        category: 'Baskets', price: 799,  rating: 5, image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=600&h=600&q=80' },
+
+  // ---- Téléphones ----
+  { id: 11, name: 'iPhone 15 Pro Max 256 Go',     category: 'Téléphones', price: 14999, rating: 5, image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 12, name: 'Samsung Galaxy S24 Ultra',     category: 'Téléphones', price: 13499, rating: 5, image: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 13, name: 'Xiaomi 14 Pro 5G',             category: 'Téléphones', price: 6999,  rating: 4, image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 14, name: 'Google Pixel 8 Pro',           category: 'Téléphones', price: 8499,  rating: 4, image: 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 15, name: 'OnePlus 12 5G 128 Go',         category: 'Téléphones', price: 5999,  rating: 4, image: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=600&h=600&q=80' },
+
+  // ---- Machines à laver ----
+  { id: 16, name: 'Samsung Washers 9kg Eco',      category: 'Machines à laver', price: 3299, rating: 5, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgbu2Nlh_jKgLqDdqadSrU2ebGTVwvxP1MtJisqiWxvw&s=10' },
+  { id: 17, name: 'LG Front Load 8kg Steam',      category: 'Machines à laver', price: 3899, rating: 5, image: 'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 18, name: 'Bosch Serie 6 7kg Silent',     category: 'Machines à laver', price: 4299, rating: 4, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5faAQQKn0fK2X6glipCq870pj_uXMw9lZpBqv9YI97A&s=10' },
+  { id: 19, name: 'Whirlpool Top Load 10kg',      category: 'Machines à laver', price: 2899, rating: 4, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7ZJOiQxyveHZcUtbPaWA9sQ53xpj4ttEQvY0tJwKirw&s=10' },
+  { id: 20, name: 'Siemens iQ300 8kg Auto',       category: 'Machines à laver', price: 3999, rating: 4, image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=600&h=600&q=80' },
+
+  // ---- Chaussures ----
+  { id: 21, name: 'Chaussures cuir italien homme', category: 'Chaussures', price: 749, rating: 5, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxgY7JW3dSxT1wgFScNMZFpfUpfWDQQyNuQ0XYlKlq-w&s=10' },
+  { id: 22, name: 'Mocassins classiques cuir',     category: 'Chaussures', price: 599, rating: 4, image: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 23, name: 'Bottines cuir femme élégantes', category: 'Chaussures', price: 649, rating: 4, image: 'https://images.unsplash.com/photo-1531310197839-ccf54634509e?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 24, name: 'Escarpins cuir noir',           category: 'Chaussures', price: 549, rating: 4, image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 25, name: 'Sandales été confort cuir',     category: 'Chaussures', price: 299, rating: 3, image: 'https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=600&h=600&q=80' },
+
+  // ---- Accessoires de téléphones ----
+  { id: 26, name: 'AirPods Pro 2ᵉ génération',          category: 'Accessoires de téléphones', price: 2499, rating: 5, image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 27, name: 'Coque cuir premium iPhone',           category: 'Accessoires de téléphones', price: 199,  rating: 4, image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 28, name: 'Chargeur sans fil 30W rapide',        category: 'Accessoires de téléphones', price: 249,  rating: 4, image: 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 29, name: 'Power Bank 20000mAh USB-C',           category: 'Accessoires de téléphones', price: 349,  rating: 5, image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=600&h=600&q=80' },
+  { id: 30, name: 'Écouteurs filaires haute fidélité',   category: 'Accessoires de téléphones', price: 159,  rating: 4, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTgIiwtUVH-QWNOYRVTs3uanm58Yu-jkq51sdAAy0BAg&s' }
+];
+
+// ============ State ============
+let cart = [];
+let currentCat = 'all';
+let searchQuery = '';
+
+// ============ DOM refs ============
+const grid         = document.getElementById('productsGrid');
+const catTitle     = document.getElementById('catTitle');
+const productCount = document.getElementById('productCount');
+const catNav       = document.getElementById('catNav');
+const searchInput  = document.getElementById('searchInput');
+const themeToggle  = document.getElementById('themeToggle');
+const themeIcon    = document.getElementById('themeIcon');
+const cartBtn      = document.getElementById('cartBtn');
+const cartDrawer   = document.getElementById('cartDrawer');
+const cartOverlay  = document.getElementById('cartOverlay');
+const cartClose    = document.getElementById('cartClose');
+const cartItems    = document.getElementById('cartItems');
+const cartCount    = document.getElementById('cartCount');
+const cartHeaderCount = document.getElementById('cartHeaderCount');
+const cartSubtotal = document.getElementById('cartSubtotal');
+const cartTotal    = document.getElementById('cartTotal');
+const checkoutBtn  = document.getElementById('checkoutBtn');
+const toast        = document.getElementById('toast');
+const toastMsg     = document.getElementById('toastMsg');
+
+// ============ Star rating ============
+function renderStars(rating) {
+  const full = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+  const empty = '<svg class="empty" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+  let html = '<span class="stars">';
+  for (let i = 1; i <= 5; i++) html += (i <= rating) ? full : empty;
+  html += '</span>';
+  return html;
+}
+
+// ============ Format price ============
+function formatPrice(n) {
+  return n.toLocaleString('fr-FR');
+}
+
+// ============ IntersectionObserver for fade-up ============
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      const delay = parseInt(entry.target.dataset.delay || 0);
+      setTimeout(() => entry.target.classList.add('is-visible'), delay);
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+// ============ Render products ============
+function renderProducts() {
+  let filtered = products;
+  if (currentCat !== 'all') {
+    filtered = filtered.filter(p => p.category === currentCat);
+  }
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q)
+    );
+  }
+
+  productCount.textContent = `${filtered.length} article${filtered.length > 1 ? 's' : ''}`;
+  catTitle.textContent = currentCat === 'all'
+    ? (searchQuery ? `Résultats pour « ${searchQuery} »` : 'Tous les produits')
+    : currentCat;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:5rem 1rem;color:var(--text-faint);">
+        <p style="font-family:'EB Garamond',serif;font-size:1.4rem;margin-bottom:0.5rem;color:var(--text-soft);">Aucun produit trouvé.</p>
+        <p style="font-size:0.9rem;">Essayez un autre mot-clé ou changez de catégorie.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((p, i) => `
+    <article class="product-card" data-id="${p.id}" data-delay="${(i % 12) * 60}">
+      <div class="product-image">
+        <span class="product-cat-tag">${p.category}</span>
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">${p.name}</h3>
+        <div class="product-rating">
+          ${renderStars(p.rating)}
+          <span>(${p.rating}.0)</span>
+        </div>
+        <div class="product-bottom">
+          <span class="product-price">${formatPrice(p.price)}<small>MAD</small></span>
+          <button class="add-btn" data-add="${p.id}" aria-label="Ajouter ${p.name} au panier">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Ajouter</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  // Observe each card for fade-up
+  grid.querySelectorAll('.product-card').forEach(card => cardObserver.observe(card));
+
+  // Wire add-to-cart buttons
+  grid.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      addToCart(parseInt(btn.dataset.add));
+    });
+  });
+}
+
+// ============ Cart logic ============
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  updateCart();
+  showToast(`${product.name} ajouté au panier`);
+  cartCount.classList.remove('pulse');
+  void cartCount.offsetWidth;
+  cartCount.classList.add('pulse');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    removeFromCart(id);
+  } else {
+    updateCart();
+  }
+}
+
+function updateCart() {
+  const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+  const subtotal   = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  cartCount.textContent = totalItems;
+  cartCount.classList.toggle('visible', totalItems > 0);
+  cartHeaderCount.textContent = `${totalItems} article${totalItems > 1 ? 's' : ''}`;
+  cartSubtotal.textContent = `${formatPrice(subtotal)} MAD`;
+  cartTotal.innerHTML = `${formatPrice(subtotal)}<small>MAD</small>`;
+
+  checkoutBtn.disabled = cart.length === 0;
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = `
+      <div class="cart-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <p>Votre panier est vide.</p>
+        <p class="hint">Parcourez la boutique et ajoutez vos articles préférés.</p>
+      </div>`;
+  } else {
+    cartItems.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${item.image}" alt="${item.name}"></div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">${formatPrice(item.price * item.qty)} MAD</div>
+          <div class="cart-item-controls">
+            <button class="qty-btn" data-dec="${item.id}" aria-label="Diminuer la quantité">−</button>
+            <span class="qty-display">${item.qty}</span>
+            <button class="qty-btn" data-inc="${item.id}" aria-label="Augmenter la quantité">+</button>
+            <button class="cart-item-remove" data-rem="${item.id}">Retirer</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    cartItems.querySelectorAll('[data-dec]').forEach(b =>
+      b.addEventListener('click', () => changeQty(parseInt(b.dataset.dec), -1)));
+    cartItems.querySelectorAll('[data-inc]').forEach(b =>
+      b.addEventListener('click', () => changeQty(parseInt(b.dataset.inc), 1)));
+    cartItems.querySelectorAll('[data-rem]').forEach(b =>
+      b.addEventListener('click', () => removeFromCart(parseInt(b.dataset.rem))));
+  }
+}
+
+// ============ Toast ============
+let toastTimer;
+function showToast(msg) {
+  toastMsg.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+// ============ Cart drawer open/close ============
+function openCart() {
+  cartDrawer.classList.add('open');
+  cartOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  cartDrawer.classList.remove('open');
+  cartOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+cartBtn.addEventListener('click', openCart);
+cartClose.addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && cartDrawer.classList.contains('open')) closeCart();
+});
+
+// ============ Category filter ============
+catNav.addEventListener('click', (e) => {
+  const btn = e.target.closest('.cat-btn');
+  if (!btn) return;
+  catNav.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = btn.dataset.cat;
+  renderProducts();
+  // Smooth scroll to products section
+  const top = document.getElementById('products').getBoundingClientRect().top + window.scrollY - 120;
+  window.scrollTo({ top, behavior: 'smooth' });
+});
+
+// ============ Search ============
+let searchTimer;
+searchInput.addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = e.target.value.trim();
+    renderProducts();
+  }, 150);
+});
+
+// ============ Theme toggle ============
+const sunIcon = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+const moonIcon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('rs-theme', theme);
+  themeIcon.innerHTML = (theme === 'dark') ? sunIcon : moonIcon;
+}
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.dataset.theme || 'light';
+  setTheme(current === 'light' ? 'dark' : 'light');
+});
+
+// Apply saved theme (or system preference on first visit)
+const savedTheme = localStorage.getItem('rs-theme')
+  || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+setTheme(savedTheme);
+
+// ============ Checkout ============
+checkoutBtn.addEventListener('click', () => {
+  if (cart.length === 0) return;
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const items = cart.reduce((s, i) => s + i.qty, 0);
+  showToast(`Commande de ${items} article(s) — ${formatPrice(total)} MAD validée. Merci !`);
+  cart = [];
+  updateCart();
+  setTimeout(closeCart, 900);
+});
+
+// ============ Init ============
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
